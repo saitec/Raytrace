@@ -688,7 +688,7 @@ const sketch: Sketch<"webgpu"> = async ({ wrap, canvas }) => {
       0,
       (() => {
         const sh = shotAt(t, beats(), clock + (state.hold ?? 0));
-        return new Float32Array([cw, ch, look.exposure * lift, look.grain, state.hold === null || state.film ? state.frame % 64 : 0, look.vignette, look.bloom, look.spread, 0, 0, 0, 1, 0, 1, 0, look.colour, sh.flash, sh.fringe, sh.streak, sh.grade, sh.bars, sh.shake[0], sh.shake[1], t]);
+        return new Float32Array([cw, ch, look.exposure * lift, look.grain, state.hold === null || state.film ? state.frame % 64 : 0, look.vignette, look.bloom, look.spread, 0, 0, 0, 1, 0, 1, 0, look.colour, sh.flash, sh.fringe, sh.streak, sh.grade, sh.bars, sh.shake[0], sh.shake[1], sh.threshold]);
       })(),
     );
 

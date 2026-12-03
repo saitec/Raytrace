@@ -9,7 +9,7 @@ struct Shown {
   star: vec4f, // where the star is on the screen, how bright, how large
   spike: vec4f, // how strong its spikes, how long, their angle, colour
   cine: vec4f, // the cut: flash, lens fringe, anamorphic streak, grade
-  cine2: vec4f, // letterbox height, shake x, shake y, time
+  cine2: vec4f, // letterbox height, shake x, shake y, streak threshold
 };
 @group(0) @binding(0) var<uniform> S: Shown;
 @group(0) @binding(1) var pic: texture_2d<f32>;
@@ -147,8 +147,9 @@ fn streak(uv: vec2f) -> vec3f {
   }
   let s = sum / wsum;
   let l = dot(s, vec3f(0.2126, 0.7152, 0.0722));
-  let hot = max(l - 0.35, 0.0);
-  return vec3f(1.0, 0.52, 0.44) * hot * 1.6;
+  let hot = max(l - S.cine2.w, 0.0);
+  // a soft knee: a lamp gives a line, the ball gives a long one, nothing burns the frame white
+  return vec3f(1.0, 0.52, 0.44) * hot / (1.0 + hot * 0.6);
 }
 
 @fragment

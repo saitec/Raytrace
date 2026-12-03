@@ -5,7 +5,7 @@
 export type Beats = { T: number; press: number; leave: number; toss: number; echoToss: number; throw: number; crossing: number; hit: number };
 
 const params = new URLSearchParams(location.search);
-export const cut = { on: !params.has("clean") };
+export const cut = { on: !params.has("clean"), streak: 0.35, threshold: 3, fringe: 1, flash: 1 };
 
 // distance from a to b round the loop, signed, in (-T/2, T/2]
 const around = (a: number, b: number, T: number) => {
@@ -29,7 +29,7 @@ export const speedAt = (t: number, b: Beats) => {
 
 // what the picture does at loop time t
 export const shotAt = (t: number, b: Beats, clock: number) => {
-  if (!cut.on) return { flash: 0, fringe: 0.004, streak: 0, grade: 0, bars: 0, shake: [0, 0] as [number, number] };
+  if (!cut.on) return { flash: 0, fringe: 0, streak: 0, grade: 0, bars: 0, threshold: 1e9, shake: [0, 0] as [number, number] };
   const dh = around(t, b.hit, b.T);
   const hitHard = dh >= -0.04 ? Math.exp(-Math.max(0, dh) * 5.5) * (dh < 1.5 ? 1 : 0) : Math.exp(dh * 60);
   const dc = around(t, b.crossing, b.T);
@@ -39,9 +39,10 @@ export const shotAt = (t: number, b: Beats, clock: number) => {
   const amp = 0.007 * hitHard + 0.0025 * crossFlash;
   const shake: [number, number] = [Math.sin(clock * 91.7) * amp, Math.cos(clock * 77.3) * amp * 0.8];
   return {
-    flash,
-    fringe: 0.012 + 0.09 * flash,
-    streak: 0.55 + 0.6 * flash,
+    flash: flash * cut.flash,
+    fringe: (0.012 + 0.09 * flash) * cut.fringe,
+    streak: cut.streak * (1 + 1.2 * flash),
+    threshold: cut.threshold,
     grade: 0.85,
     bars: 0.055 + 0.075 * Math.min(1, slow / 0.7),
     shake,
