@@ -1,259 +1,224 @@
 <div align="center">
 
-<a href="https://saitec.github.io/Raytrace/"><img src="docs/media/cover-intro.gif" alt="The Echo cover: red velvet curtains, a spotlight, and the word ECHO arriving with its own late echo" width="100%"></a>
+<a href="https://saitec.github.io/Raytrace/"><img src="docs/media/cover-intro.gif" alt="Red velvet curtains, one spotlight, and the word ECHO arriving with its own late echo" width="100%"></a>
 
 # Echo
 
-**A man throws a ball through the glass, and it hits him a moment ago.**
+**He throws a ball through the glass. It hits him a moment ago.**
 
-Every pixel is ray traced live in your browser. Nothing is pre-rendered.
-
-[**▶ Watch it live**](https://saitec.github.io/Raytrace/) · [How it works (Yuri's notes)](https://saitec.github.io/Raytrace/notes.html) · [Original repo](https://github.com/akella/codevember-2026/tree/main/22-echo)
-
-<sub>Original work by <a href="https://github.com/akella">Yuri Artiukh</a> for Codevember 2026, day 22. Presented by <a href="https://5aitec.com">5aitec</a>, with a new theatre cover.</sub>
+[**▶ Raise the curtain**](https://saitec.github.io/Raytrace/)
 
 </div>
 
 ---
 
-## The show
+## Act one · the curtain
 
-You land on a closed red curtain. One spotlight. The title fades in, and a coral outline of it follows a beat late. That echo is the whole idea of the piece, played out in type.
+The lights are low when you walk in.
 
-Behind the curtain the room is already being traced. Once the first frame lands, the button wakes up. Press it and the curtain goes up, with a low boom and a velvet sweep made in code.
+A red curtain fills the screen. One spotlight hangs on it, and dust floats in the beam. Then a word fades up: ECHO. A thin coral copy of it follows, half a second late, like it missed its cue.
 
-<p align="center"><img src="docs/media/curtain-up.gif" alt="The curtain parts and the ray traced marble room shows behind it" width="100%"></p>
+Behind the curtain, someone is building the room. Every surface, every reflection, every glint of gold. The button says *lighting the room* while that happens. When the first picture is ready, it turns coral and starts to breathe.
 
-The room is black marble with gold veins, walled in glass and mirrors. A man tosses a glowing ball and catches it. He presses his palm on the glass. His reflection presses back, a little late.
+You press it. A low boom. The velvet sweeps aside.
 
-<p align="center"><img src="docs/media/the-palm.gif" alt="The man presses his palm to the glass while his delayed reflection reaches back" width="80%"></p>
+<p align="center"><img src="docs/media/curtain-up.gif" alt="The curtain parts and the marble room shows behind it" width="100%"></p>
 
-Then he throws the ball through the glass. It hits his reflection in the back. The reflection stumbles, picks it up, and the loop carries on one room further. Forever.
+## Act two · the room
+
+It's a room of black marble with veins of gold. The walls are glass and mirrors, and the arches repeat forever.
+
+A man stands in the middle with a glowing ball. He tosses it up and catches it. Down every mirror, a hundred of him do the same. But look closer. They're not in sync. Each one is a little behind the last.
+
+<p align="center"><img src="docs/media/still-toss.jpg" alt="The man tosses the ball while every mirror replays it at its own delay" width="80%"></p>
+
+He walks up to the glass and presses his palm on it. His reflection reaches back. It's late. The hands almost meet and never quite do.
+
+<p align="center"><img src="docs/media/the-palm.gif" alt="Palm on the glass, the reflection's palm arriving late" width="80%"></p>
+
+He takes his hand away. He walks off. The reflection still has its hand up, pressing on nothing.
+
+<p align="center"><img src="docs/media/still-echo.jpg" alt="He walks away while his reflection still holds its palm to the glass" width="80%"></p>
+
+## Act three · the throw
+
+Then he does the thing you're not supposed to do with a mirror. He throws the ball through it.
+
+The glass lets it pass. The ball flies into the other room and hits his reflection square in the back.
 
 <p align="center"><img src="docs/media/the-throw.gif" alt="The ball goes through the glass and the loop wraps around" width="80%"></p>
 
-### Stills from the loop
+The reflection stumbles. It bends down and picks up the ball. And now it's standing exactly where he stood at the start. The loop begins again, one room further.
 
-| | |
-|:-:|:-:|
-| <img src="docs/media/still-echo.jpg" alt="The man and his late reflection"> | <img src="docs/media/still-palm.jpg" alt="Palm meets palm on the glass"> |
-| **31.2 s** · he walks off, his reflection still has its hand up | **27.4 s** · palm on the glass, the other palm arriving |
-| <img src="docs/media/still-toss.jpg" alt="Tossing the ball in front of the mirrors"> | <img src="docs/media/still-throw.jpg" alt="The ball crossing into the next room"> |
-| **18.0 s** · the toss, repeated down every mirror at its own delay | **33.8 s** · the ball on its way through the glass |
-| <img src="docs/media/still-hit.jpg" alt="The reflection, hit, bending down for the ball"> | <img src="docs/media/cover.jpg" alt="The 5aitec cover"> |
-| **0.8 s** · hit in the back, bending for the ball | **the cover** · before the curtain goes up |
+<p align="center"><img src="docs/media/still-hit.jpg" alt="The reflection, hit in the back, bends for the ball" width="80%"></p>
+
+It never ends. It's 34.5 seconds long, and it's seamless.
 
 ---
 
-## The trick, in one picture
+## The secret
 
-The glass is not a mirror. It is a window into the same room, shifted in time.
+The glass was never a mirror. It's a window. The room on the other side is this same room, just later.
 
 ```
-      the past                   now                     the future
- ┌──────────────────┐    ┌──────────────────┐    ┌──────────────────┐
- │                  │    │                  │    │                  │
- │   room  t − T    │ ◀─ │   room  t        │ ─▶ │   room  t + T    │
- │                  │    │     you ● ──ball──┼──▶ │  ● him, a loop   │
- │                  │    │                  │    │     later        │
- └──────────────────┘    └──────────────────┘    └──────────────────┘
-         glass behind            T = 34.5 s            glass in front
+     the past                    now                     the future
+┌──────────────────┐    ┌──────────────────┐    ┌──────────────────┐
+│                  │    │                  │    │                  │
+│  this room,      │ ◀─ │  this room       │ ─▶ │  this room,      │
+│  one loop ago    │    │     you ● ──ball─┼──▶ │  one loop later  │
+│                  │    │                  │    │                  │
+└──────────────────┘    └──────────────────┘    └──────────────────┘
+     glass behind                                    glass in front
 ```
 
-Before the throw, each room is the mirror image of itself 3.67 s earlier. So the man you see through the glass reads as a reflection, just slow. The moment the ball crosses, the illusion flips. The "reflection" was always him, a loop away.
+Before the throw, the room flips into a mirror image of itself, 3.67 seconds back. So the man behind the glass moves like a reflection. A slow one. You believe it. Then the ball crosses over, and you see what he really was. Him, a whole loop later.
 
-The six side mirrors carry their own delays, stepping from 1.7 s up to about 6 s. A ray that bounces off one comes back into the room at that earlier moment, and the man gets posed again for it.
+The side mirrors play the same trick on a smaller scale. Each one has its own delay. The first is 1.7 seconds behind, and the delay grows from there. Bounce light off one, and you see the room as it was back then.
 
 ```
              1.7 s      3.4 s      5.1 s
               ┌─┐        ┌─┐        ┌─┐
-   eye ──ray──┤ ├──ray───┤ ├──ray───┤ ├──▶ …up to 12 bounces
+   eye ──ray──┤ ├──ray───┤ ├──ray───┤ ├──▶ …as deep as 12 bounces
               └─┘        └─┘        └─┘
-           (each hit re-poses the man at that delay)
+            each mirror shows him at a different moment
 ```
+
+That's why the mirrors never agree. Every one of them is telling the truth about a different second.
 
 ---
 
-## How it's built
+## How the room gets drawn
 
-Yuri's [notes page](https://saitec.github.io/Raytrace/notes.html) covers it at length, with the filmed take side by side with the render. The short version:
+Nothing in this film was rendered ahead of time. Your browser draws every frame, live.
 
-**The person.** A Meshy model made from one photo, about 31k triangles. Rigged from scratch with 65 bones, 52 of them moving him: 22 for the body and 30 for the fingers. He was acted from plain phone video with GVHMR. No mocap suit.
+It does it the way light does, only in reverse. For each pixel, it fires a ray from your eye into the room. The ray hits marble, or gold, or glass. Glass sends it onward into the next room. A mirror sends it back in time. It keeps going, up to twelve bounces deep, until it finds a light.
 
-**The tracer.** Raw WebGPU and WGSL, no rasterizer. Each pixel is a Whitted-style ray chain through glass, mirrors, gold, marble and floor. Shadow rays go to the lights. It allows up to 12 glass or mirror bounces.
-
-**The body in the tracer.** Skinning runs on the GPU in a compute pass, once for the eye and once for each glass and mirror. Every view shows him at a different time, so that's nine skins a frame. A BVH of about 21k boxes is built once and refitted after skinning.
-
-**Cheaper copies further in.** Past one glass deep he's skinned as 22 rigid pieces. Past eight he's drawn as capsules. Shadows and AO come from 17 capsules along the bones.
-
-**Light.** The ball is a round light (Karis's sphere-light fit), with a bounce off the floor. Palm prints on the glass glow like mist and fade over about five seconds. The marble veins are baked at load time.
-
-**Picture.** Traced at 0.85 of screen size, then FXAA and a sharp cubic upscale. ACES tone mapping, bloom, grain and vignette. Around 12–13 ms a frame on an M1 Max.
+That's ray tracing. It runs on WebGPU, written straight in WGSL. There's no game engine in between.
 
 ```
- phone video ─▶ GVHMR ─▶ retarget + clean ─▶ baked loop (34.5 s)
-                                                    │
- photo ─▶ Meshy mesh ─▶ rig (65 bones) ─────────────┤
-                                                    ▼
-             ┌──────── every frame, on the GPU ─────────┐
-             │ skin ×9 ─▶ refit BVH ─▶ trace ─▶ post fx │
-             └──────────────────────────────────────────┘
+ phone video ─▶ pose capture ─▶ clean the motion ─▶ one perfect loop
+                                                         │
+ one photo ─▶ 3D body ─▶ skeleton, 65 bones ─────────────┤
+                                                         ▼
+           ┌────────── every frame, on your GPU ───────────┐
+           │ pose him ×9 ─▶ rebuild the tree ─▶ trace ─▶ grade │
+           └───────────────────────────────────────────────┘
 ```
+
+**The man** began as a single photo, turned into a 3D body of about 31,000 triangles. He has 65 bones, 30 of them in his fingers alone. His performance was filmed on a phone. No mocap suit, no markers. Software read his pose from the video and turned it into motion.
+
+**He lives in nine moments at once.** The eye sees him now. Each glass and mirror sees him at another time. So every frame, the GPU poses his body nine times, once for each moment.
+
+**Finding him fast.** A ray can't test 31,000 triangles one by one. So his body is wrapped in a tree of about 21,000 boxes. A ray checks the big box first, then smaller ones, and only touches triangles at the end. The tree is reshaped every frame to follow him.
+
+**Further away, cheaper copies.** Past the first glass he's drawn as 22 stiff pieces. Deep in the tunnel he becomes simple capsules. You can't tell from here, and the frame stays fast.
+
+**The light.** The ball is a real light. It glows on his skin and bounces off the floor. When his palm leaves the glass, a print stays behind and fades like breath on a window.
+
+**The finish.** The frame is traced a little smaller than your screen, smoothed and sharpened back up. Then it gets a film grade, a soft bloom, grain and a vignette. On an M1 Max a frame takes about 12 milliseconds.
 
 ---
 
-## What 5aitec added
+## Behind the scenes
 
-The scene is Yuri's, untouched. The changes sit around it.
-
-### A theatre for a cover
-
-`22-echo/src/cover/` holds a full-screen cover in plain HTML and CSS, so it paints before any script loads.
+The curtain is plain HTML and CSS. It paints before any code loads, so you never see a blank screen.
 
 ```
-┌───────────────────────── letterbox bar · slates ─────────────────────────┐
-│ ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓ velvet valance, gold trim ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓ │
-│ ║║║║║║║║║║║║║║║║         ╲  spotlight  ╱         ║║║║║║║║║║║║║║║║║║║║║║ │
-│ ║║║ left curtain         5aitec presents           right curtain   ║║║ │
-│ ║║║║║║║║║║║║║║║║          E C H O  ← ghost       ║║║║║║║║║║║║║║║║║║║║ │
-│ ║║║║║║║║║║║║║║║║          logline · loop         ║║║║║║║║║║║║║║║║║║║║ │
-│ ║║║║║║║║║║║║║║║║       [ raise the curtain ]     ║║║║║║║║║║║║║║║║║║║║ │
-│ ┴┴┴┴┴ gold fringe ┴┴┴┴┴    pool of light    ┴┴┴┴┴ gold fringe ┴┴┴┴┴┴┴ │
-└───────────────────────── letterbox bar · credits ────────────────────────┘
-                  + film grain · vignette · dust in the beam
+┌───────────────────────── letterbox · slates ─────────────────────────┐
+│ ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓ velvet valance, gold trim ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓ │
+│ ║║║║║║║║║║║║║║║        ╲  spotlight  ╱        ║║║║║║║║║║║║║║║║║║║║ │
+│ ║║║ left curtain        5aitec presents         right curtain  ║║║ │
+│ ║║║║║║║║║║║║║║║         E C H O  ← its echo     ║║║║║║║║║║║║║║║║║║ │
+│ ║║║║║║║║║║║║║║║       [ raise the curtain ]     ║║║║║║║║║║║║║║║║║║ │
+│ ┴┴┴┴ gold fringe ┴┴┴┴     pool of light     ┴┴┴┴ gold fringe ┴┴┴┴ │
+└──────────────────────────── letterbox ───────────────────────────────┘
+                 film grain · vignette · dust in the beam
 ```
 
-- **Velvet curtains** with fold shading, a scalloped valance and a gold fringe. They sway a little while you wait.
-- **A spotlight** that flickers like an old lamp, with dust drifting through it on a canvas.
-- **The title** in Bodoni Moda. A coral outline copy lands about half a second late and keeps drifting. A soft reflection sits under it on the stage.
-- **Letterbox bars** with film slates: reel number, renderer, credits.
-- **A live button.** It shimmers while the shaders compile ("lighting the room"). When the tracer fires `echo-ready` on its first frame, it turns coral and starts to pulse.
-- **The curtain going up.** The velvet gathers to each side like it's pulled on a rope. The valance flies out, the bars retract, the grain fades. A quiet `5aitec · echo` mark comes up top left once the room shows.
-- **Sound, made in code.** Web Audio plays a falling sine boom, a band-passed noise sweep for the velvet, and a soft triangle chord as the room comes in. No audio files.
-- **No WebGPU?** The button says so and points to Chrome, Edge or Safari 26.
+The curtain waits for the room. When the first traced frame is done, the scene sends an `echo-ready` signal and the button wakes up.
 
-The cover respects `prefers-reduced-motion`. It also works on phones: the bars get thinner and the slates hide.
+The sound is made on the spot with Web Audio. A falling boom, a sweep of noise for the velvet, and a soft chord as the room appears. There's no audio file anywhere.
 
-### The control panel is gone
+If your browser can't do WebGPU, the button tells you so and points you to one that can.
 
-The lil-gui panel and the FPS counter were for working on the piece. Now they only show with `?debug`.
+### Ways in
 
-<p align="center"><img src="docs/media/still-debug.jpg" alt="The scene with the debug panel and FPS counter visible" width="70%"></p>
-
-### URL switches
-
-| URL | What you get |
+| Link | What you get |
 |---|---|
-| [`/Raytrace/`](https://saitec.github.io/Raytrace/) | The cover, then the show |
-| [`/Raytrace/?skip`](https://saitec.github.io/Raytrace/?skip) | Curtain goes up silently as soon as the room is ready |
-| [`/Raytrace/?debug`](https://saitec.github.io/Raytrace/?debug) | Yuri's full control panel and frame counter |
-| [`/Raytrace/notes.html`](https://saitec.github.io/Raytrace/notes.html) | How it works, with pictures |
-| [`/Raytrace/rig.html`](https://saitec.github.io/Raytrace/rig.html) | The rig viewer. Click him to see the weights |
-| [`/Raytrace/story.html`](https://saitec.github.io/Raytrace/story.html) | The same story told by capsules |
-| [`/Raytrace/mirrors.html`](https://saitec.github.io/Raytrace/mirrors.html) | The ball relayed through delayed mirrors |
-| [`/Raytrace/dust.html`](https://saitec.github.io/Raytrace/dust.html) | The first idea: a light echo in dust |
+| [`/Raytrace/`](https://saitec.github.io/Raytrace/) | The full show, curtain first |
+| [`/Raytrace/?skip`](https://saitec.github.io/Raytrace/?skip) | Straight into the room, no sound |
+| [`/Raytrace/?debug`](https://saitec.github.io/Raytrace/?debug) | Every dial, plus a frame counter |
+| [`/Raytrace/notes.html`](https://saitec.github.io/Raytrace/notes.html) | The full making-of, with pictures |
+| [`/Raytrace/rig.html`](https://saitec.github.io/Raytrace/rig.html) | His skeleton. Click him to see the weights |
+| [`/Raytrace/story.html`](https://saitec.github.io/Raytrace/story.html) | The same story, told with capsules |
+| [`/Raytrace/mirrors.html`](https://saitec.github.io/Raytrace/mirrors.html) | The ball passed down a hall of late mirrors |
+| [`/Raytrace/dust.html`](https://saitec.github.io/Raytrace/dust.html) | Where it began: a light echo in dust |
 
-Keyboard: <kbd>Enter</kbd> or <kbd>Space</kbd> raises the curtain. Drag to orbit once you're in.
+Press <kbd>Enter</kbd> or <kbd>Space</kbd> to raise the curtain. Drag to look around once you're in.
+
+<p align="center"><img src="docs/media/still-debug.jpg" alt="The room with the debug dials and frame counter showing" width="70%"></p>
+
+### Play with the light
+
+Open the browser console in the room:
+
+```js
+const m = window.__echo;
+m.state.hold = 27.4;      // freeze time at the palm press
+m.look.detail = 3;        // trace three million pixels
+m.look.samples = 2;       // two rays per pixel
+m.changed("detail"); m.changed("samples");
+m.state.hold = null;      // let time run again
+```
+
+More detail makes beautiful stills, and it costs you frames. The defaults hold 60 fps on a laptop.
 
 ---
 
 ## Run it yourself
 
-You need Node 22 and a browser with WebGPU.
+You'll need Node 22 and a browser with WebGPU.
 
 ```sh
 git clone https://github.com/saitec/Raytrace.git
 cd Raytrace/22-echo
 npm ci
 npm run dev        # http://localhost:5173
-npm run build      # static site in 22-echo/dist
-npx vite preview   # serve the build
+npm run build      # the static site, in 22-echo/dist
 ```
 
-### Deploy
-
-Every push to `main` runs `.github/workflows/deploy.yml`. It installs and builds `22-echo` only, then publishes `22-echo/dist` to GitHub Pages. You can also run it by hand from the Actions tab.
+Every push to `main` builds `22-echo` and ships it to GitHub Pages on its own.
 
 ```
-push to main ─▶ npm ci (22-echo) ─▶ vite build ─▶ upload dist ─▶ Pages
+push to main ─▶ install ─▶ build ─▶ upload dist ─▶ live
 ```
 
-### Browser support
+It runs in Chrome and Edge 113+, and in Safari 26 on Mac and iPhone. Recent Android phones work too, just slower. Firefox only works where WebGPU is switched on.
 
-| Browser | Works? |
-|---|---|
-| Chrome / Edge 113+ (desktop) | ✅ |
-| Safari 26 (macOS, iOS) | ✅ |
-| Chrome on Android with WebGPU | ✅ on recent GPUs, slower |
-| Firefox | ⚠️ only where WebGPU is turned on |
-
-It needs one more storage buffer per shader stage than a default device gives. Most current GPUs have it.
-
----
-
-## Where things live
+### Where things live
 
 ```
 Raytrace/
-├── .github/workflows/deploy.yml   builds 22-echo and ships it to Pages
-├── docs/media/                    every GIF and still in this README
-├── 22-echo/                       ← the piece
-│   ├── index.html                 the page and the cover's markup
-│   ├── notes.html                 how it works, by Yuri
-│   ├── akella3.glb                the character, packed with meshopt (0.7 MB)
-│   ├── motion/                    the acted take and its event timings
-│   ├── src/
-│   │   ├── cover/                 5aitec's theatre cover (css + ts)
-│   │   ├── person/                the tracer: person.wgsl, skin.wgsl, act.ts…
-│   │   ├── story/ mirrors/        the earlier takes
-│   │   └── rig/                   the rig viewer
-│   ├── tools/                     film, stills, profiling, acting checks
-│   └── public/                    cover.jpg, notes media, rig clips
-└── 01-fold … 24-nest              the rest of Codevember, left as forked
+├── .github/workflows/deploy.yml   build and ship to Pages
+├── docs/media/                    every GIF and still on this page
+└── 22-echo/                       the show
+    ├── index.html                 the page and the curtain
+    ├── notes.html                 the making-of
+    ├── akella3.glb                the man (0.7 MB)
+    ├── motion/                    the filmed take and its timings
+    ├── src/cover/                 the curtain, its light and its sound
+    ├── src/person/                the tracer: person.wgsl, skin.wgsl, act.ts
+    ├── src/story/ · src/mirrors/  earlier takes
+    ├── src/rig/                   the skeleton viewer
+    └── tools/                     film, stills, profiling, motion checks
 ```
+
+### How these pictures were made
+
+There's no screen recording on this page. Every frame was posed.
+
+The room was frozen at exact moments with `__echo.state.hold`, traced at high detail in a real browser, and captured. The curtain was paused frame by frame with `__cover.seek(ms)` in headless Chrome. Then ffmpeg turned the frames into GIFs. The grain is left out of the GIFs to keep them light. You'll see it live.
 
 ---
 
-## Tuning the picture
-
-Open `?debug` and use the **picture** folder, or set values from the console:
-
-```js
-const m = window.__echo;
-m.look.detail = 3;    // millions of pixels traced (default 0.85)
-m.look.samples = 2;   // samples per pixel (default 1)
-m.changed("detail"); m.changed("samples");
-m.state.hold = 27.4;  // freeze the loop at a moment, in seconds
-m.state.hold = null;  // let it run again
-```
-
-Higher detail looks great in stills and costs frames live. The defaults are tuned for 60 fps on a laptop.
-
----
-
-## How this README was made
-
-No screen recorder. Every frame was set by hand.
-
-**Scene frames** came from the live site in a real browser. The loop was frozen with `window.__echo.state.hold = t`, rendered twice, then captured. Stills use `detail 3` and `samples 2`. GIFs step 0.1 s at a time.
-
-**Cover frames** came from headless Chrome. `window.__cover.seek(ms)` pauses every animation on the cover at an exact moment, so each frame is repeatable. The curtain-up GIF puts a traced still behind the cover, since headless Chrome has no WebGPU. Film grain is left out of the GIFs to keep them light. It's still on the live page.
-
-All of it was encoded with ffmpeg (`palettegen` / `paletteuse`).
-
-```js
-window.__cover.seek(2500);  // the cover, frozen 2.5 s in
-window.__cover.play();      // let it run again
-window.__cover.wake();      // force the ready state
-window.__cover.raise(true); // curtain up, no sound
-```
-
----
-
-## Credits
-
-- **Echo**: concept, character, acting, rig, tracer and notes by [Yuri Artiukh (akella)](https://github.com/akella), from [Codevember 2026](https://akella.github.io/codevember-2026/). All credit for the piece is his.
-- **Cover and presentation**: [5aitec](https://5aitec.com).
-- **Built on**: three.js (loading only), WebGPU and WGSL, Meshy, GVHMR, SMPL, FXAA by Timothy Lottes, ACES fit by Krzysztof Narkowicz, Karis's sphere-light fit, and Whitted (1980).
-
-This is a GitHub fork of [akella/codevember-2026](https://github.com/akella/codevember-2026). The upstream repo has no license file, so the original work stays Yuri's. If you want to reuse the piece itself, ask him.
+<sub>Built on <a href="https://github.com/akella/codevember-2026/tree/main/22-echo">Echo</a> by <a href="https://github.com/akella">Yuri Artiukh</a>, from Codevember 2026. The scene, the man and the tracer are his work. The curtain and this telling are by <a href="https://5aitec.com">5aitec</a>.</sub>
