@@ -5,7 +5,7 @@
 export type Beats = { T: number; press: number; leave: number; toss: number; echoToss: number; throw: number; crossing: number; hit: number };
 
 const params = new URLSearchParams(location.search);
-export const cut = { on: !params.has("clean"), streak: 0.35, threshold: 3, fringe: 1, flash: 1 };
+export const cut = { on: !params.has("clean"), streak: 0.35, threshold: 3, fringe: 1, flash: 0.22 };
 
 // distance from a to b round the loop, signed, in (-T/2, T/2]
 const around = (a: number, b: number, T: number) => {
