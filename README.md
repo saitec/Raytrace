@@ -124,7 +124,7 @@ On top of the room sits a cinema layer. It reshapes the film without touching th
 
 **The frame breathes.** Black bars close in whenever time slows, so the shot turns wider and tighter right when it counts.
 
-**The lens has a character.** Anything bright throws a long coral anamorphic flare. Colours fringe at the edges of the frame. The grade pushes shadows cool and highlights warm, like print film.
+**The lens has a character.** Anything bright throws a long, smooth coral anamorphic flare. Colours fringe at the edges of the frame. The grade pushes shadows cool and highlights warm, like print film.
 
 **The hit lands.** A white flash and a sharp camera shake, with a burst of fringing that settles as the reflection staggers.
 
@@ -133,7 +133,7 @@ On top of the room sits a cinema layer. It reshapes the film without touching th
 <img src="docs/media/still-flash.jpg" alt="The white flash as the ball hits" width="49%">
 </p>
 
-**Words in the dark.** Between the beats, short lines rise up in Bodoni italic, each with its own coral echo a little behind:
+**Words in the dark.** Between the beats, short lines rise up in Bodoni italic, clean and quiet:
 
 > *late again.*
 > *he plays catch with the light.*
