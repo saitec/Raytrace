@@ -158,7 +158,7 @@ const sketch: Sketch<"webgpu"> = async ({ wrap, canvas }) => {
   const adapter = await navigator.gpu?.requestAdapter({ powerPreference: "high-performance" });
   if (!adapter) {
     const note = document.getElementById("loaderNote");
-    if (note) note.textContent = "this needs WebGPU: Chrome, Edge or Safari 26";
+    if (note) note.textContent = "open this in Chrome, Edge or Safari 26";
     throw new Error("WebGPU is not available");
   }
   // (the tracer reads nine storage buffers, one more than a device gets by default)
@@ -524,9 +524,12 @@ const sketch: Sketch<"webgpu"> = async ({ wrap, canvas }) => {
   };
   placeEye();
 
+  // the panel and the frame counter are for working on it: shown only with ?debug
+  const debug = new URLSearchParams(location.search).has("debug");
   const stats = new Stats();
-  document.body.append(stats.dom);
+  if (debug) document.body.append(stats.dom);
   const gui = new GUI();
+  if (!debug) gui.hide();
   const folders: Record<string, (keyof typeof look)[]> = {
     character: ["acted", "performance", "actDelay", "actFlight", "mesh", "skinned", "meshDepth", "skinSheen"],
     story: ["delay", "flight", "gravity", "ball", "air", "spot", "lane"],
@@ -709,9 +712,7 @@ const sketch: Sketch<"webgpu"> = async ({ wrap, canvas }) => {
     // the loader (in the page) goes once the first picture is done on the card
     if (state.frame === 1)
       device.queue.onSubmittedWorkDone().then(() => {
-        const l = document.getElementById("loader");
-        l?.classList.add("done");
-        setTimeout(() => l?.remove(), 1600);
+        document.dispatchEvent(new Event("echo-ready"));
       });
   };
   wrap.resize = () => {};
