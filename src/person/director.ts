@@ -64,12 +64,10 @@ export const titles = (getTime: () => number | undefined, b: Beats, held: () => 
   css.textContent = `
     #lines { position: fixed; left: 0; right: 0; bottom: 15vh; z-index: 15; text-align: center; pointer-events: none;
       font: italic 400 clamp(18px, 2.3vw, 34px)/1.2 "Bodoni Moda", Georgia, serif; color: #f6ead4; letter-spacing: 0.02em;
-      text-shadow: 0 0 24px rgba(0,0,0,0.85), 0 0 2px rgba(0,0,0,0.9); }
+      text-shadow: 0 1px 18px rgba(0,0,0,0.9); }
     #lines span { display: inline-block; opacity: 0; filter: blur(8px); transform: translateY(8px);
       transition: opacity 0.9s ease, filter 0.9s ease, transform 0.9s ease; }
     #lines span.on { opacity: 1; filter: none; transform: none; }
-    #lines span::after { content: attr(data-echo); position: absolute; left: 0; right: 0; transform: translate(0.35em, -0.25em);
-      color: transparent; -webkit-text-stroke: 0.6px rgba(240,138,126,0.7); }
   `;
   document.head.append(css);
   const box = document.createElement("div");
@@ -95,7 +93,6 @@ export const titles = (getTime: () => number | undefined, b: Beats, held: () => 
       setTimeout(() => {
         if (shown !== want) return;
         span.textContent = want;
-        span.dataset.echo = want;
         if (want) requestAnimationFrame(() => span.classList.add("on"));
       }, want ? 450 : 0);
     }

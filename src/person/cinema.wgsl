@@ -136,13 +136,16 @@ fn psf(d: vec2f) -> f32 {
   return v;
 }
 
-// a wide, flat flare across the frame from anything very bright: the anamorphic streak, tinted coral
-fn streak(uv: vec2f) -> vec3f {
+// a wide, flat flare across the frame from anything very bright: the anamorphic streak, tinted coral. Sampled
+// densely, with a per-pixel jitter on the offsets, so it reads as one smooth line and never as beads of the ball.
+fn streak(uv: vec2f, at: vec2f) -> vec3f {
+  let j = fract(52.9829189 * fract(dot(at, vec2f(0.06711056, 0.00583715)))) - 0.5;
   var sum = vec3f(0.0);
   var wsum = 0.0;
-  for (var k = -12; k <= 12; k++) {
-    let w = exp(-abs(f32(k)) / 5.0);
-    sum += textureSampleLevel(glow, soft, uv + vec2f(f32(k) * 0.022, 0.0), 0.0).rgb * w;
+  for (var k = -40; k <= 40; k++) {
+    let x = (f32(k) + j) * 0.0065;
+    let w = exp(-abs(x) / 0.075);
+    sum += textureSampleLevel(glow, soft, uv + vec2f(x, 0.0), 0.0).rgb * w;
     wsum += w;
   }
   let s = sum / wsum;
@@ -167,7 +170,7 @@ fn frag(@builtin(position) at: vec4f) -> @location(0) vec4f {
   col.r = mix(col.r, tame(textureSampleLevel(pic, soft, uv - fringe, 0.0).rgb).r, 0.85);
   col.b = mix(col.b, tame(textureSampleLevel(pic, soft, uv + fringe, 0.0).rgb).b, 0.85);
   col = mix(col, textureSampleLevel(glow, soft, uv, 0.0).rgb, S.more.z);
-  col += streak(uv) * S.cine.z;
+  col += streak(uv, at.xy) * S.cine.z;
   col += starlight.rgb * S.star.z * psf(at.xy - S.star.xy);
   // the flash, warm white
   col += vec3f(1.0, 0.86, 0.74) * S.cine.x * 2.5;
