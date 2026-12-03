@@ -1,25 +1,9 @@
-# Codevember 2026
+# Raytrace
 
-https://akella.github.io/codevember-2026/
+Echo, a seamless 34.5 s loop, every pixel ray traced in raw WebGPU.
+Live at https://saitec.github.io/Raytrace/ (needs WebGPU: Chrome, Edge or Safari 26).
 
-Each `NN-name` folder is one experiment, with its own dependencies. On every push to `main`,
-GitHub Actions builds `01-fold` to `/1/`, `02-shatter` to `/2/`, and so on. The gallery lists all
-30 prompts from `scripts/build.mjs`, and a day becomes a link once its folder exists. Build output
-is never committed.
+This is a fork of [akella/codevember-2026](https://github.com/akella/codevember-2026), day 22, by Yuri Artiukh.
+All credit for the piece is his. This fork deploys only `22-echo` to GitHub Pages.
 
-The build adds a footer to every page, linking back to the gallery, so a day needs nothing for that.
-
-## Adding a day
-
-1. Scaffold it with `npm create ssam@latest`, naming the folder `NN-name`.
-2. In the new folder, delete `.git`, then remove `ssamGit()` and its import from `vite.config.ts`.
-   That plugin runs `git init` on every dev server start, and a nested repo gets pushed as an
-   empty folder. The build stops with an error if this step is missed.
-3. Optional: add `public/cover.jpg` for the gallery tile.
-
-## Local preview
-
-```sh
-npm run build
-npm run preview
-```
+    cd 22-echo && npm ci && npm run dev
