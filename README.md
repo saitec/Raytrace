@@ -178,11 +178,8 @@ If your browser can't run WebGPU, the button says so and points you to one that 
 | [`/Raytrace/?skip`](https://saitec.github.io/Raytrace/?skip) | Straight into the room, no sound |
 | [`/Raytrace/?clean`](https://saitec.github.io/Raytrace/?clean) | The raw render, no director's cut |
 | [`/Raytrace/?debug`](https://saitec.github.io/Raytrace/?debug) | Every dial, plus a frame counter |
-| [`/Raytrace/notes.html`](https://saitec.github.io/Raytrace/notes.html) | The full making-of, with pictures |
-| [`/Raytrace/rig.html`](https://saitec.github.io/Raytrace/rig.html) | His skeleton. Click him to see the weights |
-| [`/Raytrace/story.html`](https://saitec.github.io/Raytrace/story.html) | The same story, told with capsules |
-| [`/Raytrace/mirrors.html`](https://saitec.github.io/Raytrace/mirrors.html) | The ball passed down a hall of late mirrors |
-| [`/Raytrace/dust.html`](https://saitec.github.io/Raytrace/dust.html) | Where it began: a light echo in dust |
+
+The site ships just the show. Yuri's making-of and earlier takes stay in the repo and run under `npm run dev`: `/notes.html` (the making-of, with pictures), `/rig.html` (his skeleton, click him to see the weights), `/story.html` (the story told with capsules), `/mirrors.html` (the ball down a hall of late mirrors) and `/dust.html` (where it began, a light echo in dust).
 
 <kbd>Enter</kbd> or <kbd>Space</kbd> raises the curtain. <kbd>C</kbd> toggles the director's cut. Drag to look around.
 
@@ -232,7 +229,7 @@ It plays in Chrome and Edge on desktop, and in Safari 26 on Mac and iPhone. Rece
 ```
 Raytrace/
 ├── index.html                 the page and the curtain
-├── notes.html                 the making-of
+├── notes.html                 the making-of (dev only, like rig, story, mirrors, dust)
 ├── akella3.glb                the man
 ├── motion/                    the filmed take and its beats
 ├── src/
@@ -246,7 +243,8 @@ Raytrace/
 │   ├── story/ · mirrors/      earlier takes
 │   └── rig/                   the skeleton viewer
 ├── tools/                     film, stills, profiling, motion checks
-├── public/                    share image, making-of media
+├── public/                    the share image (all that ships besides the build)
+├── rig/ · notes/              media for the rig viewer and the making-of, dev only
 └── docs/media/                everything on this page
 ```
 

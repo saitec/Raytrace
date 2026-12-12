@@ -34,6 +34,7 @@ export default defineConfig({
   build: {
     outDir: "./dist",
     assetsDir: ".",
-    rollupOptions: { input: { main: "index.html", dust: "dust.html", mirrors: "mirrors.html", story: "story.html", notes: "notes.html", rig: "rig.html" } },
+    // only index.html ships (vite's default input). notes, rig, story, mirrors and dust are not linked from the
+    // cover; they run under `npm run dev`, and their media sits in rig/ and notes/, outside public/, so it ships with nothing
   },
 });
