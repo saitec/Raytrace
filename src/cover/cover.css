@@ -397,8 +397,6 @@
 #mark b { color: rgba(240, 138, 126, 0.85); font-weight: 600; }
 #mark.on { opacity: 1; }
 #mark:hover { color: #f0dcb4; }
-.links { opacity: 0; transition: opacity 1.6s ease; }
-.links.on { opacity: 1; }
 
 @media (max-width: 700px) {
   #cover { --bar: 7vh; }

@@ -8,7 +8,6 @@ const cover = document.getElementById("cover")!;
 const button = cover.querySelector<HTMLButtonElement>(".raise")!;
 const hint = document.getElementById("loaderNote")!;
 const mark = document.getElementById("mark");
-const links = document.querySelector(".links");
 const params = new URLSearchParams(location.search);
 
 // ---------- dust in the beam ----------
@@ -126,7 +125,6 @@ let ready = false;
 let opened = false;
 const showHouse = () => {
   mark?.classList.add("on");
-  links?.classList.add("on");
 };
 const raise = (quiet = false) => {
   if (!ready || opened) return;
