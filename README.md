@@ -6,6 +6,8 @@
 
 **He throws a ball through the glass. It hits him a moment ago.**
 
+**Hosted version:** https://saitec.github.io/Raytrace/
+
 [**▶ Raise the curtain**](https://saitec.github.io/Raytrace/)
 
 </div>
