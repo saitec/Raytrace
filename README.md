@@ -261,3 +261,5 @@ The room was frozen at chosen moments, traced at high detail on a real GPU, and 
 ---
 
 <sub>Built on <a href="https://github.com/akella/codevember-2026/tree/main/22-echo">Echo</a> by <a href="https://github.com/akella">Yuri Artiukh</a>. The room, the man and the tracer are his. The curtain, the director's cut and this telling are by <a href="https://5aitec.com">5aitec</a>.</sub>
+
+**Guides:** [How to change something](CONTRIBUTING.md) · [notes for agents](AGENTS.md) · [whose work we use](THIRD-PARTY.md)
